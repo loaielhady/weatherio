@@ -49,7 +49,16 @@ Key Features:
 ### Installation
 
 1. Clone the repository or download the project files to your local machine.
-2. Open `index.html` in your web browser.
+2. Run the following command to start a local server:
+
+ ```
+ python3 -m http.server:8000
+ ```
+OR:
+
+```
+docker run -p 8000:80 -v $(pwd):/usr/share/nginx/html:ro -d nginx
+```
 
 ## Project Structure
 

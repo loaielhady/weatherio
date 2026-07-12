@@ -59,6 +59,7 @@ OR:
 ```
 docker run -p 8000:80 -v $(pwd):/usr/share/nginx/html:ro -d nginx
 ```
+Now you can access the application by opening your web browser and navigating to `http://localhost:8000`.
 
 ## Project Structure
 

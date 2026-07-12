@@ -49,7 +49,63 @@ Key Features:
 ### Installation
 
 1. Clone the repository or download the project files to your local machine.
-2. Open `index.html` in your web browser.
+2. Run the following command to start a local server:
+
+ ```
+ python3 -m http.server:8000
+ ```
+OR:
+
+```
+docker run -p 8000:80 -v $(pwd):/usr/share/nginx/html:ro -d nginx
+```
+Now you can access the application by opening your web browser and navigating to `http://localhost:8000`.
+
+## Docker
+
+### Build the Image
+
+docker build -t weatherio .
+
+### Run the Container
+
+docker run -d -p 8080:80 --name weatherio weatherio
+
+### Access the Application
+
+http://localhost:8080
+
+# Architecture Overview
+
+# Docker Build Process
+
+The following diagram illustrates what happens when building the Docker image.
+
+```text
+Project Directory
+│
+├── index.html
+├── css/
+├── js/
+├── assets/
+└── Dockerfile
+        │
+        │ docker build -t weatherio .
+        ▼
++--------------------------------------+
+|         Docker Build Engine          |
++--------------------------------------+
+                │
+                ▼
+      nginx:alpine (Base Image)
+                │
+                ▼
+Copies application files into:
+ /usr/share/nginx/html
+                │
+                ▼
+     weatherio Docker Image
+```
 
 ## Project Structure
 
